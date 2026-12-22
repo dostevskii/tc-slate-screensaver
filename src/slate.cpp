@@ -10,6 +10,8 @@
 constexpr double CANVAS_W = 1440, CANVAS_H = 1024;
 constexpr double OPEN_DEG = -13.13;
 constexpr int OPEN_MS = 450, CLOSE_MS = 130, HOLD_MS = 700;
+// 재생 명령부터 "딱" 소리가 들리기까지 (pw-play 실측 0.09초, 그중 0.056초는 녹음 앞부분)
+constexpr int SOUND_LEAD_MS = 90;
 const QRectF STICK_TOP(248.74, 131.74, 942.591, 89.652);
 const QPointF HINGE(STICK_TOP.x() + 40.6, STICK_TOP.y() + 27.1);
 const QRectF BEZEL(348.41, 452.47, 747.866, 134.291);
@@ -164,9 +166,9 @@ void SlateWidget::playExit()
 void SlateWidget::clap()
 {
     slideTo(m_stickAnim, 0, CLOSE_MS, QEasingCurve::InQuad);
+    QTimer::singleShot(CLOSE_MS - SOUND_LEAD_MS, Qt::PreciseTimer, this, &SlateWidget::clapSound);
     connect(&m_stickAnim, &QVariantAnimation::finished, this, [this] {
         freezeAt(msOfDayNow());
-        emit impact();
         QTimer::singleShot(HOLD_MS, this, &SlateWidget::finished);
     }, Qt::SingleShotConnection);
 }

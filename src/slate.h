@@ -18,10 +18,10 @@ class SlateWidget : public QWidget
 public:
     explicit SlateWidget(const Options &options, QWidget *parent = nullptr);
     void freezeAt(int msOfDay);
-    void playExit(); // 열기 → 클랩 → 정지. impact()와 finished()를 차례로 보낸다
+    void playExit(); // 열기 → 클랩 → 정지. clapSound()와 finished()를 차례로 보낸다
 
 signals:
-    void impact();
+    void clapSound(); // 소리를 재생할 때
     void finished();
 
 protected:

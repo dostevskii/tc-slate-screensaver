@@ -65,7 +65,7 @@ int main(int argc, char **argv)
     slate.setCursor(Qt::BlankCursor);
     slate.show();
 
-    QObject::connect(&slate, &SlateWidget::impact, playClap);
+    QObject::connect(&slate, &SlateWidget::clapSound, playClap);
     QObject::connect(&slate, &SlateWidget::finished, &app, [] { QCoreApplication::exit(); });
 
     if (socketpair(AF_UNIX, SOCK_STREAM, 0, termPipe) != 0)

@@ -28,7 +28,7 @@ sudo pacman -S qt6-svg
 mkdir -p build/tests && cd build/tests && qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
 ```
 - `tests/timecode_golden.txt`: 원본 `timecode.ts`로 만든 정답값 (`tests/make_golden.mjs`)
-- `clap.wav`: 원본의 소리 합성 공식으로 만든 파일 (`tools/make_clap.py`)
+- `clap.wav`: 실제 슬레이트를 녹음한 소리
 
 ## 글꼴
 Permanent Marker(Apache 2.0), Nanum Pen Script(OFL 1.1). 라이선스는 `fonts/`에 있습니다.

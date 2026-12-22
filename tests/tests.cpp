@@ -155,17 +155,18 @@ private slots:
         SlateWidget w(o);
         w.resize(720, 512);
         w.show();
-        QSignalSpy impact(&w, &SlateWidget::impact), finished(&w, &SlateWidget::finished);
+        QSignalSpy sound(&w, &SlateWidget::clapSound), finished(&w, &SlateWidget::finished);
         QElapsedTimer t;
         t.start();
         w.playExit();
-        QVERIFY(impact.wait(1500));
-        QVERIFY2(qAbs(t.elapsed() - impactMs) < 150, qPrintable(QString::number(t.elapsed())));
+        QVERIFY(sound.wait(1500));
+        QVERIFY2(qAbs(t.elapsed() - (impactMs - 90)) < 100, qPrintable(QString::number(t.elapsed())));
+        QTest::qWait(200); // 스틱이 닿은 뒤
         const QImage frozen = w.grab().toImage();
         QVERIFY(finished.wait(1500));
         QCOMPARE(w.grab().toImage(), frozen); // 클랩 뒤에는 타임코드가 멈춘다
         QVERIFY2(qAbs(t.elapsed() - impactMs - 700) < 200, qPrintable(QString::number(t.elapsed())));
-        QCOMPARE(impact.count(), 1);
+        QCOMPARE(sound.count(), 1);
         QCOMPARE(finished.count(), 1);
     }
 };
