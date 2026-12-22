@@ -5,6 +5,7 @@
 #include <QSocketNotifier>
 #include <X11/Xlib.h>
 #include <csignal>
+#include <cstdio>
 #include <pwd.h>
 #include <sys/prctl.h>
 #include <sys/socket.h>
@@ -28,6 +29,9 @@ static void playClap()
 
 int main(int argc, char **argv)
 {
+    if (argc > 1 && qstrcmp(argv[1], "--version") == 0)
+        return puts("TC SLATE Screensaver " APP_VERSION) < 0;
+
     // xfce4-screensaver는 HOME을 넘기지 않는다 (설정 파일 위치에 필요)
     if (!qEnvironmentVariableIsSet("HOME"))
         if (const passwd *pw = getpwuid(getuid()))

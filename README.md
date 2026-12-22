@@ -111,7 +111,7 @@ fonts/                   # Marker fonts and their licenses
 clap.wav                 # Slate recording
 tests/                   # Qt Test suite, golden timecode values
 docs/                    # Screenshots, design documents and plans (Korean)
-install.sh, uninstall.sh
+install.sh, uninstall.sh, release.sh
 ```
 
 Options live in one `Options` struct, saved under `~/.config/tc-slate-screensaver/`; the slate
@@ -119,12 +119,26 @@ reads them once at start.
 
 ## Getting started
 
-Requires an X11 session with `xfce4-screensaver`, PipeWire, Qt 6 and a C++ compiler. On Arch Linux:
+Requires an X11 session with `xfce4-screensaver`. The prebuilt program is made on Arch Linux (x86_64):
 
 ```bash
-sudo pacman -S --needed base-devel qt6-base qt6-svg xfce4-screensaver pipewire-audio
-./install.sh       # build, install and select the screensaver
+sudo pacman -Syu --needed qt6-base qt6-svg xfce4-screensaver pipewire-audio
+```
+
+Download `tc-slate-screensaver-<version>-linux-x86_64.tar.gz` from
+[Releases](https://github.com/dostevskii/tc-slate-screensaver/releases/latest), then:
+
+```bash
+tar xf tc-slate-screensaver-*-linux-x86_64.tar.gz
+cd tc-slate-screensaver-*-linux-x86_64
+./install.sh       # install and select the screensaver
 ./uninstall.sh     # remove it (saved options are kept)
+```
+
+To update, download the new version and run its `install.sh`. To see which version is installed:
+
+```bash
+/usr/lib/xfce4-screensaver/tc-slate-screensaver --version
 ```
 
 `xfce4-screensaver` only runs programs from system folders, so the program is installed to
@@ -135,11 +149,23 @@ in again so that it is picked up. To start it right away:
 xfce4-screensaver-command --activate
 ```
 
-Tests:
+### From source
+
+With `base-devel` installed as well, the same `./install.sh` in a clone of this repository builds
+the program first. Tests:
 
 ```bash
 mkdir -p build/tests && cd build/tests
 qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
+```
+
+### Making a release
+
+Raise `VERSION` in `common.pri`, commit and push, then run the script with a release-notes file. It
+builds from the commit, runs the tests, and publishes the archive under the tag `v<version>`:
+
+```bash
+./release.sh notes.md
 ```
 
 ## Design
@@ -255,7 +281,7 @@ fonts/                   # 손글씨 글꼴과 라이선스
 clap.wav                 # 슬레이트 녹음
 tests/                   # Qt Test 시험, 타임코드 정답값
 docs/                    # 스크린샷, 설계서와 계획서
-install.sh, uninstall.sh
+install.sh, uninstall.sh, release.sh
 ```
 
 옵션은 `Options` 구조체 하나에 모여 `~/.config/tc-slate-screensaver/`에 저장되고, 슬레이트는
@@ -263,12 +289,26 @@ install.sh, uninstall.sh
 
 ## 설치 / 시험
 
-X11 세션의 `xfce4-screensaver`, PipeWire, Qt 6, C++ 컴파일러가 필요합니다. Arch Linux 기준:
+X11 세션의 `xfce4-screensaver`가 필요합니다. 빌드된 프로그램은 Arch Linux(x86_64)에서 만들었습니다:
 
 ```bash
-sudo pacman -S --needed base-devel qt6-base qt6-svg xfce4-screensaver pipewire-audio
-./install.sh       # 빌드, 설치, 스크린세이버로 지정
+sudo pacman -Syu --needed qt6-base qt6-svg xfce4-screensaver pipewire-audio
+```
+
+[Releases](https://github.com/dostevskii/tc-slate-screensaver/releases/latest)에서
+`tc-slate-screensaver-<버전>-linux-x86_64.tar.gz`를 내려받아 설치합니다:
+
+```bash
+tar xf tc-slate-screensaver-*-linux-x86_64.tar.gz
+cd tc-slate-screensaver-*-linux-x86_64
+./install.sh       # 설치하고 스크린세이버로 지정
 ./uninstall.sh     # 제거 (저장한 옵션은 남김)
+```
+
+업데이트할 때는 새 버전을 내려받아 그 안의 `install.sh`를 실행합니다. 설치된 버전 확인:
+
+```bash
+/usr/lib/xfce4-screensaver/tc-slate-screensaver --version
 ```
 
 `xfce4-screensaver`는 시스템 폴더의 프로그램만 실행하므로 `/usr/lib/xfce4-screensaver`에
@@ -278,11 +318,22 @@ sudo pacman -S --needed base-devel qt6-base qt6-svg xfce4-screensaver pipewire-a
 xfce4-screensaver-command --activate
 ```
 
-시험:
+### 소스에서 설치
+
+`base-devel`도 설치한 뒤, 저장소를 받은 폴더에서 같은 `./install.sh`를 실행하면 먼저 빌드합니다. 시험:
 
 ```bash
 mkdir -p build/tests && cd build/tests
 qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
+```
+
+### 릴리즈 만들기
+
+`common.pri`의 `VERSION`을 올려 커밋하고 푸시한 뒤, 릴리즈 노트 파일과 함께 실행합니다. 그 커밋으로
+빌드하고 시험한 다음 `v<버전>` 태그로 압축 파일을 올립니다:
+
+```bash
+./release.sh notes.md
 ```
 
 ## 디자인

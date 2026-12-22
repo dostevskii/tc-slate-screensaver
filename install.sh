@@ -1,22 +1,32 @@
 #!/usr/bin/env bash
-# TC SLATE 스크린세이버를 빌드해 설치하고 xfce4-screensaver에 지정한다
+# TC SLATE 스크린세이버를 설치하고 xfce4-screensaver에 지정한다. 릴리즈에는 빌드한 프로그램이 들어 있고, 소스에서는 직접 빌드한다
 set -euo pipefail
 cd "$(dirname "$0")"
-
-if ! pkg-config --exists Qt6Svg; then
-  echo "qt6-svg가 필요합니다: sudo pacman -S qt6-svg" >&2
-  exit 1
-fi
 
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 app="$data/tc-slate-screensaver"
 # xfce4-screensaver는 시스템 폴더에 있는 프로그램만 실행한다
 bin=/usr/lib/xfce4-screensaver
 
-mkdir -p build "$app" "$data/applications/screensavers"
-(cd build && qmake6 ../tc-slate-screensaver.pro && make -j"$(nproc)")
+if [[ -f tc-slate-screensaver ]]; then
+  built=tc-slate-screensaver
+  if ! ./"$built" --version; then
+    echo "이 컴퓨터에서 실행할 수 없습니다. Arch Linux라면 sudo pacman -Syu qt6-base qt6-svg 후 다시 실행하고, 다른 배포판이라면 소스에서 설치해 주세요." >&2
+    exit 1
+  fi
+else
+  built=build/tc-slate-screensaver
+  if ! pkg-config --exists Qt6Svg; then
+    echo "qt6-svg가 필요합니다: sudo pacman -S qt6-svg" >&2
+    exit 1
+  fi
+  mkdir -p build
+  (cd build && qmake6 ../tc-slate-screensaver.pro && make -j"$(nproc)")
+fi
+
+mkdir -p "$app" "$data/applications/screensavers"
 echo "${bin}에 설치하기 위해 관리자 비밀번호가 필요합니다."
-sudo install -o root -g root -m755 build/tc-slate-screensaver "$bin/tc-slate-screensaver"
+sudo install -o root -g root -m755 "$built" "$bin/tc-slate-screensaver"
 sudo install -o root -g root -m644 clap.wav "$bin/tc-slate-clap.wav"
 rm -f "$app"/{tc-slate-screensaver,clap.wav} # 이전 버전의 설치 위치
 install -m644 icon.svg "$app/"
