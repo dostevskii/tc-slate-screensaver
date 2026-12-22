@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="942.531" height="89.6525" viewBox="0 0 942.531 89.6525" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Slate Bottom Objects">
+<path id="Slate Bottom Base at Day" d="M942.531 0H0V89.6525H942.531V0Z" fill="#A8733E"/>
+<path id="Slate Bottom Black Bar at Day" d="M942.531 1.31085H1.41409V88.4425H942.531V1.31085Z" fill="black"/>
+<g id="SMPTE Bars Bottom Slate">
+<path id="Dark Grey SMPTE" d="M868.187 1.4436L793.844 88.2895H868.187L942.531 1.4436H868.187Z" fill="#4A4747"/>
+<path id="Midium Grey SMPTE" d="M793.844 1.4436L719.501 88.2895H793.844L868.187 1.4436H793.844Z" fill="#8C8787"/>
+<path id="Light Grey SMPTE" d="M719.501 1.4436L645.158 88.2895H719.501L793.844 1.4436H719.501Z" fill="#CBC5C5"/>
+<path id="White SMPTE" d="M645.158 1.4436L570.815 88.2895H645.158L719.501 1.4436H645.158Z" fill="#FDFDFD"/>
+<path id="Red SMPTE" d="M570.815 1.4436L496.471 88.2895H570.815L645.158 1.4436H570.815Z" fill="#F60101"/>
+<path id="Blue SMPTE" d="M496.472 1.4436L422.128 88.2895H496.471L570.815 1.4436H496.472Z" fill="#056CD9"/>
+<path id="Yellow SMPTE" d="M422.128 1.4436L347.785 88.2895H422.128L496.471 1.4436H422.128Z" fill="#FFE100"/>
+<path id="Green SMPTE" d="M347.785 1.4436L273.442 88.2895H347.785L422.128 1.4436H347.785Z" fill="#24B962"/>
+</g>
+</g>
+</svg>
