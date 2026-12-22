@@ -23,7 +23,7 @@ static void onTerm(int)
 
 static void playClap()
 {
-    QProcess::startDetached("pw-play", {QCoreApplication::applicationDirPath() + "/clap.wav"});
+    QProcess::startDetached("pw-play", {QCoreApplication::applicationDirPath() + "/tc-slate-clap.wav"});
 }
 
 int main(int argc, char **argv)

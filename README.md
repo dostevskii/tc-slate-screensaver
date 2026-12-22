@@ -16,7 +16,8 @@ C++/Qt 6으로 만들었고, 지금은 리눅스(X11)의 `xfce4-screensaver`를 
 sudo pacman -S qt6-svg
 ./install.sh
 ```
-제거는 `./uninstall.sh`입니다.
+`xfce4-screensaver`는 시스템 폴더의 프로그램만 실행하므로 `/usr/lib/xfce4-screensaver`에 설치합니다.
+그래서 설치와 제거에 관리자 비밀번호가 필요합니다. 제거는 `./uninstall.sh`입니다.
 
 ## 옵션
 앱 메뉴의 **TC SLATE 스크린세이버 설정**에서 테마, 백라이트, 슬레이트, FPS, 메모를 바꿉니다.
