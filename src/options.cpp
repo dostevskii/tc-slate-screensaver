@@ -10,7 +10,7 @@ const FieldDef FIELD_DEFS[FIELD_COUNT] = {
     {"prod", "PROD", 292, 602, 555, 80, 38},
     {"showNo", "SHOW#", 906, 612, 268, 70, 36},
     {"dir", "DIR", 292, 704, 878, 78, 38},
-    {"camRow", "CAM (하단)", 292, 800, 878, 60, 38},
+    {"camRow", "CAM (bottom)", 292, 800, 878, 60, 38},
 };
 
 static QSettings settings()
@@ -33,6 +33,7 @@ Options Options::load()
     o.theme = Theme(readIndex(s, "theme", 3, 0));
     o.backlight = Backlight(readIndex(s, "backlight", 3, 0));
     o.open = s.value("open", o.open).toBool();
+    o.korean = s.value("korean", o.korean).toBool();
     o.fpsIndex = readIndex(s, "fps", FPS_MODE_COUNT, o.fpsIndex);
     for (int i = 0; i < FIELD_COUNT; ++i)
         // 따옴표 없이 쉼표를 쓴 값은 목록으로 읽히므로 다시 합친다
@@ -46,6 +47,7 @@ bool Options::save() const
     s.setValue("theme", int(theme));
     s.setValue("backlight", int(backlight));
     s.setValue("open", open);
+    s.setValue("korean", korean);
     s.setValue("fps", fpsIndex);
     for (int i = 0; i < FIELD_COUNT; ++i)
         s.setValue(QString("fields/") + FIELD_DEFS[i].key, fields[i]);

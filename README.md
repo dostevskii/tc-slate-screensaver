@@ -60,8 +60,9 @@ There is no control panel on the slate — the only gesture is coming back:
 
 | Option | Choices | Default |
 | --- | --- | --- |
-| Theme | Automatic (sunrise/sunset) / always day / always night | Automatic |
-| Backlight | Automatic (on at night) / always on / always off | Automatic |
+| Language | English / 한국어 (options window only) | English |
+| Theme | Auto (sunrise/sunset) / always day / always night | Auto |
+| Backlight | Auto (on at night) / always on / always off | Auto |
 | Slate | Always closed / always open | Always open |
 | FPS | 23.976 / 24 / 25 / 29.97 / 29.97 DF / 30 | 24 |
 | Memo | Eight free-text fields | Empty |
@@ -155,7 +156,6 @@ The exported artwork used here is in `assets/`.
 
 - X11 only; it does not run on Wayland
 - The daemon ends the screensaver only after the pointer moves more than 10 % of the screen width
-- The options window is in Korean
 - With several monitors, the clap is meant to play only where the pointer is; this has not been
   tested on real hardware
 
@@ -205,6 +205,7 @@ The exported artwork used here is in `assets/`.
 
 | 옵션 | 선택 | 기본값 |
 | --- | --- | --- |
+| 언어(Language) | English / 한국어 (옵션 창에만 적용) | English |
 | 테마 | 자동(일출·일몰) / 항상 주간 / 항상 야간 | 자동 |
 | 백라이트 | 자동(야간에 켜짐) / 항상 켜기 / 항상 끄기 | 자동 |
 | 슬레이트 | 항상 닫기 / 항상 열기 | 항상 열기 |
@@ -298,7 +299,6 @@ qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
 
 - X11 전용이며 Wayland에서는 동작하지 않습니다
 - 마우스를 화면 너비의 10 % 넘게 움직여야 데몬이 스크린세이버를 끝냅니다
-- 옵션 창은 한국어로만 표시됩니다
 - 모니터가 여러 대면 마우스가 있는 화면에서만 클랩이 나오도록 만들었지만, 실제 장비에서는
   시험하지 못했습니다
 

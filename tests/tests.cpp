@@ -1,9 +1,11 @@
 #include "settingsdialog.h"
 #include "slate.h"
 #include "suntheme.h"
+#include <QComboBox>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QLineEdit>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
@@ -90,6 +92,30 @@ private slots:
         const Options r = Options::load();
         QVERIFY(r.theme == o.theme && r.backlight == o.backlight && !r.open && r.fpsIndex == 4);
         QCOMPARE(r.fields, o.fields);
+    }
+
+    void languageDefaultsToEnglish()
+    {
+        // 창에 보이는 모든 글자 (언어 선택 목록의 "한국어"는 제외)
+        const auto texts = [](const SettingsDialog &d) {
+            QStringList all{d.windowTitle()};
+            for (const QWidget *w : d.findChildren<QWidget *>())
+                if (!qobject_cast<const QLineEdit *>(w) && !qobject_cast<const QComboBox *>(w))
+                    all << w->property("text").toString() << w->property("title").toString();
+            return all.join('|');
+        };
+        const QRegularExpression hangul("[가-힣]");
+        SettingsDialog d{Options()};
+        QVERIFY2(!texts(d).contains(hangul), qPrintable(texts(d)));
+        auto *language = d.findChild<QComboBox *>(); // 첫 번째 목록이 언어
+        language->setCurrentIndex(1);
+        QVERIFY(d.windowTitle().contains("설정") && texts(d).contains("항상 야간") && texts(d).contains("저장"));
+        d.accept();
+        QVERIFY(Options::load().korean);
+        language->setCurrentIndex(0);
+        QVERIFY(!texts(d).contains(hangul));
+        d.accept();
+        QVERIFY(!Options::load().korean);
     }
 
     void badOptionsFallBack()
