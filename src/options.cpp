@@ -32,7 +32,7 @@ Options Options::load()
     Options o;
     o.theme = Theme(readIndex(s, "theme", 3, 0));
     o.backlight = Backlight(readIndex(s, "backlight", 3, 0));
-    o.open = s.value("open", false).toBool();
+    o.open = s.value("open", o.open).toBool();
     o.fpsIndex = readIndex(s, "fps", FPS_MODE_COUNT, o.fpsIndex);
     for (int i = 0; i < FIELD_COUNT; ++i)
         // 따옴표 없이 쉼표를 쓴 값은 목록으로 읽히므로 다시 합친다

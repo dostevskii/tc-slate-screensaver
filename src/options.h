@@ -18,7 +18,7 @@ extern const FieldDef FIELD_DEFS[FIELD_COUNT];
 struct Options {
     Theme theme = Theme::Auto;
     Backlight backlight = Backlight::Auto;
-    bool open = false;
+    bool open = true;
     int fpsIndex = 1; // 24fps
     std::array<QString, FIELD_COUNT> fields;
 
