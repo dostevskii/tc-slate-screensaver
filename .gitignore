@@ -1,3 +1,5 @@
 build/
 dist/
 tools/
+docs/*
+!docs/screenshots/

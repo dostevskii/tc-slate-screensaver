@@ -117,7 +117,7 @@ assets/                  # SVGs (day / night / common)
 fonts/                   # Marker fonts and their licenses
 clap.wav                 # Slate recording
 tests/                   # Qt Test suite, golden timecode values
-docs/                    # Screenshots, design documents and plans (Korean)
+docs/                    # Screenshots
 install.sh, uninstall.sh, release.sh  # Linux
 build-windows.sh         # Windows
 ```
@@ -221,7 +221,7 @@ The exported artwork used here is in `assets/`.
 
 - **Code** — [GNU General Public License v3.0 only](LICENSE): the source code in `src/` and `tests/`, the scripts, and the build files
 - **Everything else** — not licensed, all rights reserved: the SVG artwork in
-  `assets/`, `icon.svg`, the recording `clap.wav`, the screenshots and documents in `docs/`, and the TC SLATE and FRAMEWORKS
+  `assets/`, `icon.svg`, the recording `clap.wav`, the screenshots in `docs/`, the documents, and the TC SLATE and FRAMEWORKS
   names. The GPL does not cover these. To publish a modified version, replace them or ask for
   permission first: producer@frwks.studio
 - **Third-party parts** keep their own licenses: Qt 6 (LGPL 3.0), and the Permanent
@@ -331,7 +331,7 @@ assets/                  # SVG (day / night / common)
 fonts/                   # 손글씨 글꼴과 라이선스
 clap.wav                 # 슬레이트 녹음
 tests/                   # Qt Test 시험, 타임코드 정답값
-docs/                    # 스크린샷, 설계서와 계획서
+docs/                    # 스크린샷
 install.sh, uninstall.sh, release.sh  # Linux
 build-windows.sh         # Windows
 ```
@@ -433,7 +433,7 @@ gh release upload v<버전> "dist/TC SLATE.scr"              # 윈도우, build-
 
 - **코드** — [GNU General Public License v3.0](LICENSE)(이 버전만): `src/`와 `tests/`의 소스 코드, 스크립트, 빌드 파일
 - **그 밖의 모든 것** — 라이선스 없음, 모든 권리 보유: `assets/`의 SVG 그림, `icon.svg`,
-  녹음 `clap.wav`, `docs/`의 스크린샷과 문서, TC SLATE와 FRAMEWORKS 이름. GPL이
+  녹음 `clap.wav`, `docs/`의 스크린샷, 문서, TC SLATE와 FRAMEWORKS 이름. GPL이
   적용되지 않습니다. 고친 버전을 배포하려면 이것들을 다른 것으로 바꾸거나 먼저 허락을 받아야 합니다:
   producer@frwks.studio
 - **다른 곳에서 가져온 것**은 각자의 라이선스를 따릅니다: Qt 6(LGPL 3.0), Permanent
