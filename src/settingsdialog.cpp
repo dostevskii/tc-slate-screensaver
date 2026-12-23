@@ -12,6 +12,14 @@
 #include <QPushButton>
 #include <QRadioButton>
 
+#ifdef Q_OS_WIN
+#define CONFIG_DIR_EN "%APPDATA%\\tc-slate-screensaver"
+#define CONFIG_DIR_KO CONFIG_DIR_EN " 폴더"
+#else
+#define CONFIG_DIR_EN ".config in your home folder"
+#define CONFIG_DIR_KO "홈 폴더의 .config"
+#endif
+
 // 언어를 바꾸면 창을 닫지 않고 글자만 바꾼다
 void SettingsDialog::translate(QWidget *widget, const char *property, const Text &text)
 {
@@ -99,8 +107,6 @@ void SettingsDialog::accept()
     if (options().save())
         QDialog::accept();
     else
-        QMessageBox::warning(this, windowTitle(),
-                             options().korean
-                                 ? "설정을 저장하지 못했습니다. 홈 폴더의 .config 쓰기 권한과 남은 용량을 확인해 주세요."
-                                 : "Could not save the settings. Check that .config in your home folder is writable and that there is free space.");
+        QMessageBox::warning(this, windowTitle(), options().korean ? "설정을 저장하지 못했습니다. " CONFIG_DIR_KO " 쓰기 권한과 남은 용량을 확인해 주세요."
+                                                                   : "Could not save the settings. Check that " CONFIG_DIR_EN " is writable and that there is free space.");
 }

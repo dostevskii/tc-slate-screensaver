@@ -10,10 +10,15 @@
 constexpr double CANVAS_W = 1440, CANVAS_H = 1024;
 constexpr double OPEN_DEG = -13.13;
 constexpr int OPEN_MS = 450, CLOSE_MS = 130, HOLD_MS = 700;
-// 재생 명령부터 "딱" 소리가 들리기까지 (pw-play 실측 0.09초, 그중 0.056초는 녹음 앞부분)
-constexpr int SOUND_LEAD_MS = 90;
+// 재생 명령부터 "딱" 소리가 들리기까지 (0.056초는 녹음 앞부분)
+#ifdef Q_OS_WIN
+constexpr int SOUND_LEAD_MS = CLOSE_MS; // PlaySound 실측 약 0.15초. 닫히기 시작할 때보다 앞당길 수는 없다
+#else
+constexpr int SOUND_LEAD_MS = 90; // pw-play 실측
+#endif
 const QRectF STICK_TOP(248.74, 131.74, 942.591, 89.652);
 const QPointF HINGE(STICK_TOP.x() + 40.6, STICK_TOP.y() + 27.1);
+const QRectF STICK_SWEEP(235, -80, 965, 320); // 위쪽 스틱이 열리고 닫히며 지나가는 곳
 const QRectF BEZEL(348.41, 452.47, 747.866, 134.291);
 const QRectF BACKLIGHT(257.15, 317.27, 925.696, 378.052);
 constexpr double DIGIT_X[8] = {370.86, 451.58, 554.18, 634.91, 737.51, 818.25, 920.85, 1001.58};
@@ -117,8 +122,11 @@ SlateWidget::SlateWidget(const Options &options, QWidget *parent)
     jumpTo(m_nightAnim, m_night);
     jumpTo(m_backlightAnim, options.backlight == Backlight::Auto ? m_night : options.backlight == Backlight::On);
     jumpTo(m_stickAnim, options.open ? OPEN_DEG : 0);
-    for (auto *a : {&m_nightAnim, &m_backlightAnim, &m_stickAnim})
+    for (auto *a : {&m_nightAnim, &m_backlightAnim})
         connect(a, &QVariantAnimation::valueChanged, this, qOverload<>(&QWidget::update));
+    // 큰 화면에서 소리가 밀리지 않도록 스틱이 지나가는 곳만 다시 그린다
+    connect(&m_stickAnim, &QVariantAnimation::valueChanged, this,
+            [this] { update(canvasTransform().mapRect(STICK_SWEEP).toAlignedRect()); });
 
     m_shown = digits();
     m_frameTimer.setTimerType(Qt::PreciseTimer);

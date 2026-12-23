@@ -100,7 +100,8 @@ Changes apply the next time the screensaver starts.
 
 ```
 src/
-├── main.cpp             # Screensaver window, SIGTERM handling, sound, --settings
+├── main_linux.cpp       # Linux: screensaver window, SIGTERM handling, sound, --settings
+├── main_windows.cpp     # Windows: /s, /p and /c, input, sound
 ├── slate.{h,cpp}        # Drawing, animations, exit sequence
 ├── timecode.{h,cpp}     # Timecode math, ported from timecode.ts
 ├── suntheme.{h,cpp}     # Location and sunrise/sunset lookup
@@ -270,7 +271,8 @@ The exported artwork used here is in `assets/`.
 
 ```
 src/
-├── main.cpp             # 스크린세이버 창, SIGTERM 처리, 소리, --settings
+├── main_linux.cpp       # 리눅스: 스크린세이버 창, SIGTERM 처리, 소리, --settings
+├── main_windows.cpp     # 윈도우: /s, /p, /c, 입력, 소리
 ├── slate.{h,cpp}        # 그리기, 애니메이션, 종료 연출
 ├── timecode.{h,cpp}     # 타임코드 계산 (timecode.ts를 옮김)
 ├── suntheme.{h,cpp}     # 위치와 일출·일몰 조회

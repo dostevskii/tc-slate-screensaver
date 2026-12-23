@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 윈도우에서 빌드하고 시험한다 (Git Bash에서 실행). 도구가 없으면 tools/ 안에만 설치한다 (약 4GB)
+# 윈도우에서 빌드하고 시험해 dist/TC SLATE.scr를 만든다 (Git Bash에서 실행). 도구가 없으면 tools/ 안에만 설치한다 (약 4GB)
 set -euo pipefail
 cd "$(dirname "$0")"
 root=$(pwd -W)
@@ -13,7 +13,7 @@ run() {
     /usr/bin/bash -c "cd '$root' && $1"
 }
 
-mkdir -p tools/download build/tmp build/tests
+mkdir -p tools/download build/{tmp,app,tests} dist
 if [[ ! -e tools/msys64/usr/bin/bash.exe ]]; then
   curl -fL --retry 3 -o "tools/download/$msys" "https://repo.msys2.org/distrib/x86_64/$msys"
   echo "$msys_sha256  tools/download/$msys" | sha256sum -c -
@@ -39,8 +39,16 @@ HostData=share/qt6
 HostLibraryExecutables=share/qt6/bin
 CONF
 
-run 'cd build/tests && qmake6 -qtconf ../../tools/qt-static.conf ../../tests/tests.pro && mingw32-make -j8' >build/tests.log 2>&1 ||
-  { tail -30 build/tests.log >&2; exit 1; }
+build() { # <폴더> <.pro>
+  run "cd build/$1 && qmake6 -qtconf ../../tools/qt-static.conf ../../$2 && mingw32-make -j8" >"build/$1.log" 2>&1 ||
+    { tail -30 "build/$1.log" >&2; return 1; }
+}
+build app tc-slate-screensaver.pro &
+app_build=$!
+build tests tests/tests.pro
+wait $app_build
+cp build/app/release/tc-slate-screensaver.scr "dist/TC SLATE.scr"
+
 # 창을 띄우지 않고, 화면 배율과 관계없이 시험한다
 rc=0
 QT_QPA_PLATFORM=offscreen build/tests/release/tests.exe -o build/tests-result.txt,txt || rc=$?
