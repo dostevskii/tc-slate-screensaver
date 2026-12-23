@@ -1,4 +1,4 @@
-VERSION = 1.0.0
+VERSION = 1.1.0
 DEFINES += APP_VERSION=\\\"$$VERSION\\\"
 CONFIG += c++17 warn_on
 QT += widgets svg network

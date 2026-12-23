@@ -2,7 +2,7 @@
 
 # TC SLATE Screensaver
 
-**timecode slate screensaver for linux**
+**timecode slate screensaver for linux and windows**
 
 The [TC SLATE](https://github.com/dostevskii/tc-slate) web slate as a native screensaver — an open clapperboard
 running time-of-day timecode, which claps shut when you come back to your desk.
@@ -39,8 +39,8 @@ original TypeScript.
   29.97, 29.97 DF or 30 fps (24 by default)
 - **Clap to exit** — the sticks close in 0.13 s, the timecode freezes and holds for 0.7 s, then
   the desktop returns
-- **Real slate sound** — a recording of an actual slate, started 0.09 s early so that the hit
-  lands on the moment the sticks meet
+- **Real slate sound** — a recording of an actual slate, started slightly early so that the hit
+  lands as the sticks meet
 - **Sunrise/sunset theme** — day and night switch at the real sunrise and sunset for your
   location, with the hours 07–19 as the offline fallback
 - **Automatic backlight** — lights up at night, or stays always on or always off
@@ -56,7 +56,8 @@ There is no control panel on the slate — the only gesture is coming back:
 | Input | Result |
 | --- | --- |
 | Move the mouse, or press a key | The slate claps shut and the screensaver ends |
-| App menu → **TC SLATE Screensaver Settings** | Opens the options window |
+| Linux: app menu → **TC SLATE Screensaver Settings** | Opens the options window |
+| Windows: screen saver settings → **Settings…** | Opens the options window |
 
 | Option | Choices | Default |
 | --- | --- | --- |
@@ -71,9 +72,13 @@ Changes apply the next time the screensaver starts.
 
 ## How the slate behaves
 
-- **Exit** — `xfce4-screensaver` sends `SIGTERM` and waits for the program to end, which leaves
-  room for the clap. With the slate set to always closed, the sticks first open (0.45 s) and then
-  clap. A 2-second limit ends the program no matter what, so the desktop is never held up
+- **Exit on Linux** — `xfce4-screensaver` sends `SIGTERM` and waits for the program to end, which
+  leaves room for the clap. It reacts once the pointer moves more than 10 % of the screen width
+- **Exit on Windows** — moving the mouse more than 10 px, a click, the wheel or a key starts the
+  clap. Every monitor shows a slate and they close together, with one sound
+- **Always closed** — with the slate set to always closed, the sticks first open (0.45 s) and then
+  clap
+- **Time limit** — a 2-second limit ends the program no matter what, so the desktop is never held up
 - **Day or night** — location comes from the TC SLATE site (`get.geojs.io` if that fails) and
   sunrise/sunset from `api.open-meteo.com`. Choosing always day or always night makes no network
   request at all
@@ -90,9 +95,10 @@ Changes apply the next time the screensaver starts.
 ## Tech stack
 
 - C++17 + [Qt 6](https://www.qt.io) (Widgets, Svg, Network), built with qmake
-- Xlib — draws inside the window that the screensaver daemon provides
-- [xfce4-screensaver](https://docs.xfce.org/apps/xfce4-screensaver/start) — idle detection and activation
-- PipeWire (`pw-play`) — clap sound playback
+- Linux: Xlib — draws inside the window that the screensaver daemon provides
+- Linux: [xfce4-screensaver](https://docs.xfce.org/apps/xfce4-screensaver/start) — idle detection and activation
+- Linux: PipeWire (`pw-play`) — clap sound playback
+- Windows: Win32 API and `PlaySound`, with Qt linked in statically so that the program is one file
 - Original SVG assets from [tc-slate](https://github.com/dostevskii/tc-slate), exported from Figma
 - Fonts: Permanent Marker (Apache 2.0) + Nanum Pen Script (OFL 1.1), licenses in `fonts/`
 
@@ -112,13 +118,16 @@ fonts/                   # Marker fonts and their licenses
 clap.wav                 # Slate recording
 tests/                   # Qt Test suite, golden timecode values
 docs/                    # Screenshots, design documents and plans (Korean)
-install.sh, uninstall.sh, release.sh
+install.sh, uninstall.sh, release.sh  # Linux
+build-windows.sh         # Windows
 ```
 
-Options live in one `Options` struct, saved under `~/.config/tc-slate-screensaver/`; the slate
-reads them once at start.
+Options live in one `Options` struct, saved under `~/.config/tc-slate-screensaver/` on Linux and
+`%APPDATA%\tc-slate-screensaver\` on Windows; the slate reads them once at start.
 
 ## Getting started
+
+### Linux
 
 Requires an X11 session with `xfce4-screensaver`. The prebuilt program is made on Arch Linux (x86_64):
 
@@ -150,10 +159,28 @@ in again so that it is picked up. To start it right away:
 xfce4-screensaver-command --activate
 ```
 
+### Windows
+
+Download `TC.SLATE.scr` from
+[Releases](https://github.com/dostevskii/tc-slate-screensaver/releases/latest). It is for 64-bit
+Windows and needs nothing else installed. Copy it into place in PowerShell **run as administrator**:
+
+```powershell
+Copy-Item "$HOME\Downloads\TC.SLATE.scr" "C:\Windows\System32\TC SLATE.scr"
+```
+
+Then open the Windows screen saver settings and choose **TC SLATE**. The file is not code-signed, so
+Windows may show a security warning. To update, copy the new file over the old one; to remove it,
+choose another screen saver and delete the file.
+
 ### From source
 
-With `base-devel` installed as well, the same `./install.sh` in a clone of this repository builds
-the program first. Tests:
+- **Linux** — with `base-devel` installed as well, the same `./install.sh` in a clone of this
+  repository builds the program first
+- **Windows** — run `./build-windows.sh` in Git Bash. It installs its tools (about 4 GB) inside the
+  `tools/` folder only, runs the tests, and makes `dist/TC SLATE.scr`
+
+Tests on Linux:
 
 ```bash
 mkdir -p build/tests && cd build/tests
@@ -163,10 +190,12 @@ qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
 ### Making a release
 
 Raise `VERSION` in `common.pri`, commit and push, then run the script with a release-notes file. It
-builds from the commit, runs the tests, and publishes the archive under the tag `v<version>`:
+builds from the commit, runs the tests, and publishes the Linux archive under the tag `v<version>`.
+The Windows file is built from the same tag and added to that release:
 
 ```bash
-./release.sh notes.md
+./release.sh notes.md                                      # Linux
+gh release upload v<version> "dist/TC SLATE.scr"           # Windows, after build-windows.sh
 ```
 
 ## Design
@@ -176,15 +205,15 @@ The exported artwork used here is in `assets/`.
 
 ## Roadmap
 
-1. **Windows** — a `.scr` screensaver with the same look, behavior and options (design drafted)
-2. **macOS** — a `.saver` screensaver, after Windows
+1. **macOS** — a `.saver` screensaver with the same look, behavior and options
 
 ## Known limitations
 
-- X11 only; it does not run on Wayland
-- The daemon ends the screensaver only after the pointer moves more than 10 % of the screen width
-- With several monitors, the clap is meant to play only where the pointer is; this has not been
+- Linux: X11 only; it does not run on Wayland
+- Linux: with several monitors, the clap is meant to play only where the pointer is; this has not been
   tested on real hardware
+- Windows: the clap sound can come up to about 0.08 s early when other audio is playing
+- Windows: not yet checked with the sign-in screen that can follow a screen saver
 
 ---
 
@@ -212,7 +241,7 @@ The exported artwork used here is in `assets/`.
   29.97 DF, 30fps 지원(기본 24)
 - **클랩으로 종료** — 스틱이 0.13초에 닫히고, 타임코드가 멈춘 채 0.7초 머문 뒤 바탕화면으로
   돌아갑니다
-- **실제 슬레이트 소리** — 진짜 슬레이트를 녹음한 소리. 스틱이 닿는 순간에 들리도록 0.09초 먼저
+- **실제 슬레이트 소리** — 진짜 슬레이트를 녹음한 소리. 스틱이 닿을 때 들리도록 조금 먼저
   재생합니다
 - **일출·일몰 테마** — 접속 위치의 실제 일출·일몰에 주간과 야간이 바뀝니다. 조회할 수 없으면
   07~19시를 주간으로 봅니다
@@ -228,7 +257,8 @@ The exported artwork used here is in `assets/`.
 | 조작 | 동작 |
 | --- | --- |
 | 마우스를 움직이거나 키를 누름 | 슬레이트가 닫히며 스크린세이버가 끝남 |
-| 앱 메뉴 → **TC SLATE 스크린세이버 설정** | 옵션 창 열기 |
+| 리눅스: 앱 메뉴 → **TC SLATE 스크린세이버 설정** | 옵션 창 열기 |
+| 윈도우: 화면 보호기 설정 → **설정** | 옵션 창 열기 |
 
 | 옵션 | 선택 | 기본값 |
 | --- | --- | --- |
@@ -243,9 +273,12 @@ The exported artwork used here is in `assets/`.
 
 ## 슬레이트의 동작
 
-- **종료** — `xfce4-screensaver`는 `SIGTERM`을 보내고 프로그램이 끝나기를 기다리므로 그사이에
-  클랩을 보여줍니다. "항상 닫기"이면 먼저 열린 뒤(0.45초) 닫힙니다. 2초가 지나면 무조건 끝나므로
-  바탕화면으로 돌아가는 것을 막지 않습니다
+- **리눅스에서 종료** — `xfce4-screensaver`는 `SIGTERM`을 보내고 프로그램이 끝나기를 기다리므로
+  그사이에 클랩을 보여줍니다. 마우스를 화면 너비의 10 % 넘게 움직여야 반응합니다
+- **윈도우에서 종료** — 마우스를 10px 넘게 움직이거나 클릭, 휠, 키를 쓰면 클랩이 시작됩니다. 모든
+  모니터에 슬레이트가 나오고 함께 닫히며, 소리는 한 번만 납니다
+- **항상 닫기** — 이 옵션이면 먼저 열린 뒤(0.45초) 닫힙니다
+- **시간 제한** — 2초가 지나면 무조건 끝나므로 바탕화면으로 돌아가는 것을 막지 않습니다
 - **주간과 야간** — 위치는 TC SLATE 사이트(실패하면 `get.geojs.io`)에서, 일출·일몰은
   `api.open-meteo.com`에서 받습니다. "항상 주간"이나 "항상 야간"이면 인터넷에 접속하지 않습니다
 - **프레임** — 실제 시각의 1초를 프레임으로 나누므로 표시가 항상 시계와 맞습니다. 29.97 DF는
@@ -261,9 +294,10 @@ The exported artwork used here is in `assets/`.
 ## 기술 스택
 
 - C++17 + [Qt 6](https://www.qt.io) (Widgets, Svg, Network), qmake로 빌드
-- Xlib — 스크린세이버 데몬이 준 창 안에 그림
-- [xfce4-screensaver](https://docs.xfce.org/apps/xfce4-screensaver/start) — 대기 감지와 실행
-- PipeWire(`pw-play`) — 클랩 소리 재생
+- 리눅스: Xlib — 스크린세이버 데몬이 준 창 안에 그림
+- 리눅스: [xfce4-screensaver](https://docs.xfce.org/apps/xfce4-screensaver/start) — 대기 감지와 실행
+- 리눅스: PipeWire(`pw-play`) — 클랩 소리 재생
+- 윈도우: Win32 API와 `PlaySound`. Qt를 프로그램 안에 넣어 파일 하나로 만듦
 - [tc-slate](https://github.com/dostevskii/tc-slate)의 원본 SVG 자산(피그마에서 추출)
 - 글꼴: Permanent Marker(Apache 2.0) + Nanum Pen Script(OFL 1.1), 라이선스는 `fonts/`
 
@@ -283,13 +317,16 @@ fonts/                   # 손글씨 글꼴과 라이선스
 clap.wav                 # 슬레이트 녹음
 tests/                   # Qt Test 시험, 타임코드 정답값
 docs/                    # 스크린샷, 설계서와 계획서
-install.sh, uninstall.sh, release.sh
+install.sh, uninstall.sh, release.sh  # Linux
+build-windows.sh         # Windows
 ```
 
-옵션은 `Options` 구조체 하나에 모여 `~/.config/tc-slate-screensaver/`에 저장되고, 슬레이트는
-시작할 때 한 번 읽습니다.
+옵션은 `Options` 구조체 하나에 모여 리눅스는 `~/.config/tc-slate-screensaver/`, 윈도우는
+`%APPDATA%\tc-slate-screensaver\`에 저장되고, 슬레이트는 시작할 때 한 번 읽습니다.
 
 ## 설치 / 시험
+
+### 리눅스
 
 X11 세션의 `xfce4-screensaver`가 필요합니다. 빌드된 프로그램은 Arch Linux(x86_64)에서 만들었습니다:
 
@@ -320,9 +357,27 @@ cd tc-slate-screensaver-*-linux-x86_64
 xfce4-screensaver-command --activate
 ```
 
+### 윈도우
+
+[Releases](https://github.com/dostevskii/tc-slate-screensaver/releases/latest)에서 `TC.SLATE.scr`를
+내려받습니다. 64비트 윈도우용이며 따로 설치할 것은 없습니다. **관리자 권한으로 실행한** PowerShell에서
+복사합니다:
+
+```powershell
+Copy-Item "$HOME\Downloads\TC.SLATE.scr" "C:\Windows\System32\TC SLATE.scr"
+```
+
+그다음 윈도우의 화면 보호기 설정에서 **TC SLATE**를 고릅니다. 서명이 없는 파일이라 보안 경고가 나올 수
+있습니다. 업데이트할 때는 새 파일을 덮어쓰고, 제거할 때는 다른 화면 보호기를 고른 뒤 파일을 지웁니다.
+
 ### 소스에서 설치
 
-`base-devel`도 설치한 뒤, 저장소를 받은 폴더에서 같은 `./install.sh`를 실행하면 먼저 빌드합니다. 시험:
+- **리눅스** — `base-devel`도 설치한 뒤, 저장소를 받은 폴더에서 같은 `./install.sh`를 실행하면 먼저
+  빌드합니다
+- **윈도우** — Git Bash에서 `./build-windows.sh`를 실행합니다. 도구(약 4GB)를 `tools/` 폴더 안에만
+  설치하고, 시험을 돌린 뒤 `dist/TC SLATE.scr`를 만듭니다
+
+리눅스에서 시험:
 
 ```bash
 mkdir -p build/tests && cd build/tests
@@ -332,10 +387,12 @@ qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
 ### 릴리즈 만들기
 
 `common.pri`의 `VERSION`을 올려 커밋하고 푸시한 뒤, 릴리즈 노트 파일과 함께 실행합니다. 그 커밋으로
-빌드하고 시험한 다음 `v<버전>` 태그로 압축 파일을 올립니다:
+빌드하고 시험한 다음 `v<버전>` 태그로 리눅스 압축 파일을 올립니다. 윈도우 파일은 같은 태그로 빌드해 그
+릴리즈에 더합니다:
 
 ```bash
-./release.sh notes.md
+./release.sh notes.md                                      # 리눅스
+gh release upload v<버전> "dist/TC SLATE.scr"              # 윈도우, build-windows.sh 실행 뒤
 ```
 
 ## 디자인
@@ -345,15 +402,15 @@ qmake6 ../../tests/tests.pro && make && QT_QPA_PLATFORM=offscreen ./tests
 
 ## 로드맵
 
-1. **윈도우** — 같은 모습, 동작, 옵션의 `.scr` 스크린세이버(설계서 초안 작성)
-2. **macOS** — 윈도우 다음으로 `.saver` 스크린세이버
+1. **macOS** — 같은 모습, 동작, 옵션의 `.saver` 스크린세이버
 
 ## 알려진 제한
 
-- X11 전용이며 Wayland에서는 동작하지 않습니다
-- 마우스를 화면 너비의 10 % 넘게 움직여야 데몬이 스크린세이버를 끝냅니다
-- 모니터가 여러 대면 마우스가 있는 화면에서만 클랩이 나오도록 만들었지만, 실제 장비에서는
+- 리눅스: X11 전용이며 Wayland에서는 동작하지 않습니다
+- 리눅스: 모니터가 여러 대면 마우스가 있는 화면에서만 클랩이 나오도록 만들었지만, 실제 장비에서는
   시험하지 못했습니다
+- 윈도우: 다른 소리가 재생 중이면 클랩 소리가 최대 약 0.08초 먼저 날 수 있습니다
+- 윈도우: 화면 보호기 뒤에 로그인 화면이 나오는 설정은 아직 확인하지 않았습니다
 
 ---
 
