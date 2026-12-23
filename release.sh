@@ -25,10 +25,10 @@ app_build=$!
 wait "$app_build"
 grep Totals "$work/test.log"
 
-cp "$work"/{LICENSE,README.md,install.sh,uninstall.sh,clap.wav,icon.svg,app/tc-slate-screensaver} "$work/$name/"
+cp "$work"/{LICENSE,THIRD-PARTY-NOTICES.txt,README.md,install.sh,uninstall.sh,clap.wav,icon.svg,app/tc-slate-screensaver} "$work/$name/"
 cp "$work"/fonts/*.txt "$work/$name/fonts/"
 tar -C "$work" --owner=0 --group=0 -czf "dist/$name.tar.gz" "$name"
 echo "dist/$name.tar.gz"
 
 [[ ${2:-} == --dry-run ]] ||
-  gh release create "v$version" "dist/$name.tar.gz" --target "$(git rev-parse HEAD)" --title "v$version" --notes-file "$notes"
+  gh release create "v$version" "dist/$name.tar.gz" LICENSE THIRD-PARTY-NOTICES.txt --target "$(git rev-parse HEAD)" --title "v$version" --notes-file "$notes"

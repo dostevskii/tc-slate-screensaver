@@ -225,7 +225,8 @@ The exported artwork used here is in `assets/`.
   names. The GPL does not cover these. To publish a modified version, replace them or ask for
   permission first: producer@frwks.studio
 - **Third-party parts** keep their own licenses: Qt 6 (LGPL 3.0), and the Permanent
-  Marker (Apache 2.0) and Nanum Pen Script (OFL 1.1) fonts, whose licenses are in `fonts/`
+  Marker (Apache 2.0) and Nanum Pen Script (OFL 1.1) fonts. The full list, with the
+  libraries inside the Windows file, is in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)
 
 Weather data (sunrise and sunset) by [Open-Meteo.com](https://open-meteo.com/),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its free service is for non-commercial use.
@@ -437,7 +438,8 @@ gh release upload v<버전> "dist/TC SLATE.scr"              # 윈도우, build-
   적용되지 않습니다. 고친 버전을 배포하려면 이것들을 다른 것으로 바꾸거나 먼저 허락을 받아야 합니다:
   producer@frwks.studio
 - **다른 곳에서 가져온 것**은 각자의 라이선스를 따릅니다: Qt 6(LGPL 3.0), Permanent
-  Marker(Apache 2.0)와 Nanum Pen Script(OFL 1.1) 글꼴. 글꼴 라이선스는 `fonts/`에 있습니다
+  Marker(Apache 2.0)와 Nanum Pen Script(OFL 1.1) 글꼴.
+  윈도우 파일에 든 라이브러리까지 포함한 전체 목록은 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 있습니다
 
 일출·일몰 데이터: [Open-Meteo.com](https://open-meteo.com/),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko). 무료 서비스는 비상업적 용도로만 쓸 수
