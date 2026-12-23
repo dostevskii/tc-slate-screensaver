@@ -215,6 +215,21 @@ The exported artwork used here is in `assets/`.
 - Windows: the clap sound can come up to about 0.08 s early when other audio is playing
 - Windows: not yet checked with the sign-in screen that can follow a screen saver
 
+## License
+
+© 2026 황보정 / FRAMEWORKS
+
+- **Code** — [GNU General Public License v3.0 only](LICENSE): the source code in `src/` and `tests/`, the scripts, and the build files
+- **Everything else** — not licensed, all rights reserved: the SVG artwork in
+  `assets/`, `icon.svg`, the recording `clap.wav`, the screenshots and documents in `docs/`, and the TC SLATE and FRAMEWORKS
+  names. The GPL does not cover these. To publish a modified version, replace them or ask for
+  permission first: producer@frwks.studio
+- **Third-party parts** keep their own licenses: Qt 6 (LGPL 3.0), and the Permanent
+  Marker (Apache 2.0) and Nanum Pen Script (OFL 1.1) fonts, whose licenses are in `fonts/`
+
+Weather data (sunrise and sunset) by [Open-Meteo.com](https://open-meteo.com/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its free service is for non-commercial use.
+
 ---
 
 # 한국어
@@ -412,10 +427,26 @@ gh release upload v<버전> "dist/TC SLATE.scr"              # 윈도우, build-
 - 윈도우: 다른 소리가 재생 중이면 클랩 소리가 최대 약 0.08초 먼저 날 수 있습니다
 - 윈도우: 화면 보호기 뒤에 로그인 화면이 나오는 설정은 아직 확인하지 않았습니다
 
+## 라이선스
+
+© 2026 황보정 / FRAMEWORKS
+
+- **코드** — [GNU General Public License v3.0](LICENSE)(이 버전만): `src/`와 `tests/`의 소스 코드, 스크립트, 빌드 파일
+- **그 밖의 모든 것** — 라이선스 없음, 모든 권리 보유: `assets/`의 SVG 그림, `icon.svg`,
+  녹음 `clap.wav`, `docs/`의 스크린샷과 문서, TC SLATE와 FRAMEWORKS 이름. GPL이
+  적용되지 않습니다. 고친 버전을 배포하려면 이것들을 다른 것으로 바꾸거나 먼저 허락을 받아야 합니다:
+  producer@frwks.studio
+- **다른 곳에서 가져온 것**은 각자의 라이선스를 따릅니다: Qt 6(LGPL 3.0), Permanent
+  Marker(Apache 2.0)와 Nanum Pen Script(OFL 1.1) 글꼴. 글꼴 라이선스는 `fonts/`에 있습니다
+
+일출·일몰 데이터: [Open-Meteo.com](https://open-meteo.com/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko). 무료 서비스는 비상업적 용도로만 쓸 수
+있습니다.
+
 ---
 
 <div align="center">
 
-© 2026 FRAMEWORKS · producer@frwks.studio · All rights reserved.
+© 2026 황보정 / FRAMEWORKS · producer@frwks.studio · Code: GPL-3.0
 
 </div>

@@ -25,7 +25,7 @@ app_build=$!
 wait "$app_build"
 grep Totals "$work/test.log"
 
-cp "$work"/{install.sh,uninstall.sh,clap.wav,icon.svg,app/tc-slate-screensaver} "$work/$name/"
+cp "$work"/{LICENSE,README.md,install.sh,uninstall.sh,clap.wav,icon.svg,app/tc-slate-screensaver} "$work/$name/"
 cp "$work"/fonts/*.txt "$work/$name/fonts/"
 tar -C "$work" --owner=0 --group=0 -czf "dist/$name.tar.gz" "$name"
 echo "dist/$name.tar.gz"
